@@ -1,5 +1,6 @@
 package mx.taller.cuentas.model;
 import java.math.BigDecimal;
+import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.exception.SaldoInsuficienteException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -25,6 +26,20 @@ public class CuentaTest {
     public void crearCuenta() {
         assertEquals("1000000000", cuenta.getNumero());
         assertNull(cuenta.getId());
+    }
+
+    @Test
+    @DisplayName("Ciclo 2: Rechaza un titular en blanco")
+    public void titularEnBlancoLanzaDatoInvalidoException() {
+        assertThrows(DatoInvalidoException.class, () ->
+            new Cuenta("1000000001", " ", new BigDecimal("100.00")));
+    }
+
+    @Test
+    @DisplayName("Ciclo 2: Rechaza un titular nulo")
+    public void titularNuloLanzaDatoInvalidoException() {
+        assertThrows(DatoInvalidoException.class, () ->
+            new Cuenta("1000000001", null, new BigDecimal("100.00")));
     }
 
 
