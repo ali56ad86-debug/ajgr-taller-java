@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import lombok.Getter;
 
 import mx.taller.cuentas.exception.DatoInvalidoException;
+import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.exception.SaldoInsuficienteException;
 
 @Getter
@@ -17,6 +18,9 @@ public class Cuenta {
     public Cuenta(String numero, String titular, BigDecimal saldo) {
         if (titular == null || titular.isBlank()) {
             throw new DatoInvalidoException("El titular no puede ser nulo ni estar vacío");
+        }
+        if (saldo.compareTo(BigDecimal.ZERO) < 0) {
+            throw new MontoInvalidoException("El saldo inicial no puede ser negativo");
         }
         this.numero = numero;
         this.titular = titular;
