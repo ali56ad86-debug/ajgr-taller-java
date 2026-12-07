@@ -149,4 +149,12 @@ public class CuentaTest {
         assertThrows(CuentaBloqueadaException.class, () ->
             cuenta.cargar(new BigDecimal("50.00")));
     }
+
+    @Test
+    @DisplayName("Ciclo 11: desbloquear() la devuelve a ACTIVA")
+    public void desbloquearDevuelveCuentaActiva() {
+        cuenta.bloquear();
+        cuenta.desbloquear();
+        assertEquals(EstadoCuenta.ACTIVA, cuenta.getEstado());
+    }
 }

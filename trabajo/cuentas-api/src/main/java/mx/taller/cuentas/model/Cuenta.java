@@ -35,6 +35,10 @@ public class Cuenta {
         this.estado = EstadoCuenta.BLOQUEADA;
     }
 
+    public void desbloquear() {
+        this.estado = EstadoCuenta.ACTIVA;
+    }
+
     public void cargar(BigDecimal monto) {
         if (estado == EstadoCuenta.BLOQUEADA) {
             throw new CuentaBloqueadaException("La cuenta está bloqueada");
