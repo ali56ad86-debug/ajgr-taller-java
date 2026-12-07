@@ -166,4 +166,13 @@ public class CuentaTest {
             cuenta.abonar(new BigDecimal("100.00")));
         assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal("1000.00")));
     }
+
+    @Test
+    @DisplayName("Ciclo 13: Una cuenta bloqueada no acepta cargas")
+    public void cuentaBloqueadaNoAceptaCargas() {
+        cuenta.bloquear();
+        assertThrows(CuentaBloqueadaException.class, () ->
+            cuenta.cargar(new BigDecimal("100.00")));
+        assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal("1000.00")));
+    }
 }
