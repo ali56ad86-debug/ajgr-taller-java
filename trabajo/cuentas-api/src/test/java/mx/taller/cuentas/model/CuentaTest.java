@@ -88,6 +88,18 @@ public class CuentaTest {
     }
 
     @Test
+    @DisplayName("Ciclo 7: Cargar cero o negativo rechaza el monto")
+    public void cargarCeroONegativoLanzaMontoInvalidoException() {
+        assertThrows(MontoInvalidoException.class, () ->
+            cuenta.cargar(BigDecimal.ZERO));
+        assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal("1000.00")));
+
+        assertThrows(MontoInvalidoException.class, () ->
+            cuenta.cargar(new BigDecimal("-0.01")));
+        assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal("1000.00")));
+    }
+
+    @Test
     @DisplayName("Ciclo 8 R3: Guarda el ID y el numero")
     public void cargarMasQueElSaldoEsInsuficiente() {
         assertThrows(SaldoInsuficienteException.class, () -> 
