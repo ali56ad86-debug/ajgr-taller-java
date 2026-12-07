@@ -35,6 +35,9 @@ public class Cuenta {
     }
 
     public void abonar(BigDecimal monto) {
+        if (monto.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new MontoInvalidoException("El monto a abonar debe ser positivo");
+        }
         saldo = saldo.add(monto);
     }
 
