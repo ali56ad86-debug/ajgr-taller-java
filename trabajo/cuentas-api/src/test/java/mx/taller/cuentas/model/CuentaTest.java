@@ -157,4 +157,13 @@ public class CuentaTest {
         cuenta.desbloquear();
         assertEquals(EstadoCuenta.ACTIVA, cuenta.getEstado());
     }
+
+    @Test
+    @DisplayName("Ciclo 12: Una cuenta bloqueada no acepta abonos")
+    public void cuentaBloqueadaNoAceptaAbonos() {
+        cuenta.bloquear();
+        assertThrows(CuentaBloqueadaException.class, () ->
+            cuenta.abonar(new BigDecimal("100.00")));
+        assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal("1000.00")));
+    }
 }
