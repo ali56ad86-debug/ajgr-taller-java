@@ -6,6 +6,7 @@ import lombok.Getter;
 import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.exception.SaldoInsuficienteException;
+import mx.taller.cuentas.exception.CuentaBloqueadaException;
 import mx.taller.cuentas.enums.EstadoCuenta;
 
 @Getter
@@ -30,7 +31,14 @@ public class Cuenta {
         this.estado = EstadoCuenta.ACTIVA;
     }
 
+    public void bloquear() {
+        this.estado = EstadoCuenta.BLOQUEADA;
+    }
+
     public void cargar(BigDecimal monto) {
+        if (estado == EstadoCuenta.BLOQUEADA) {
+            throw new CuentaBloqueadaException("La cuenta está bloqueada");
+        }
         if (monto.compareTo(BigDecimal.ZERO) <= 0) {
             throw new MontoInvalidoException("El monto a cargar debe ser positivo");
         }
@@ -41,6 +49,9 @@ public class Cuenta {
     }
 
     public void abonar(BigDecimal monto) {
+        if (estado == EstadoCuenta.BLOQUEADA) {
+            throw new CuentaBloqueadaException("La cuenta está bloqueada");
+        }
         if (monto.compareTo(BigDecimal.ZERO) <= 0) {
             throw new MontoInvalidoException("El monto a abonar debe ser positivo");
         }

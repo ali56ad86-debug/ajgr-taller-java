@@ -4,6 +4,7 @@ import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.exception.SaldoInsuficienteException;
 import mx.taller.cuentas.enums.EstadoCuenta;
+import mx.taller.cuentas.exception.CuentaBloqueadaException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -124,5 +125,28 @@ public class CuentaTest {
     @DisplayName("Ciclo 9: Toda cuenta nueva nace ACTIVA")
     public void cuentaNuevaNaceActiva() {
         assertEquals(EstadoCuenta.ACTIVA, cuenta.getEstado());
+    }
+
+    @Test
+    @DisplayName("Ciclo 10: Estado cambia a BLOQUEADA")
+    public void estadoCuentaCambiaABloqueada() {
+        cuenta.bloquear();
+        assertEquals(EstadoCuenta.BLOQUEADA, cuenta.getEstado());
+    }
+
+    @Test
+    @DisplayName("Ciclo 10: Abonar en cuenta bloqueada lanza CuentaBloqueadaException")
+    public void abonarEnCuentaBloqueadaLanzaCuentaBloqueadaException() {
+        cuenta.bloquear();
+        assertThrows(CuentaBloqueadaException.class, () ->
+            cuenta.abonar(new BigDecimal("100.00")));
+    }
+
+    @Test
+    @DisplayName("Ciclo 10: Cargar en cuenta bloqueada lanza CuentaBloqueadaException")
+    public void cargarEnCuentaBloqueadaLanzaCuentaBloqueadaException() {
+        cuenta.bloquear();
+        assertThrows(CuentaBloqueadaException.class, () ->
+            cuenta.cargar(new BigDecimal("50.00")));
     }
 }
