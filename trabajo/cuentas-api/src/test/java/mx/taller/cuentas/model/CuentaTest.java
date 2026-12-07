@@ -100,10 +100,16 @@ public class CuentaTest {
     }
 
     @Test
-    @DisplayName("Ciclo 8 R3: Guarda el ID y el numero")
+    @DisplayName("Ciclo 8 R3: Cargar más que el saldo es insuficiente")
     public void cargarMasQueElSaldoEsInsuficiente() {
-        assertThrows(SaldoInsuficienteException.class, () -> 
-            cuenta.cargar(new BigDecimal("1000.01")));
-        assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal("1000.00")));
+        Cuenta cuentaCarga = new Cuenta(
+            "1000000005",
+            "Ana Lopez",
+            new BigDecimal("100.00")
+        );
+
+        assertThrows(SaldoInsuficienteException.class, () ->
+            cuentaCarga.cargar(new BigDecimal("100.01")));
+        assertEquals(0, cuentaCarga.getSaldo().compareTo(new BigDecimal("100.00")));
     }
 }
