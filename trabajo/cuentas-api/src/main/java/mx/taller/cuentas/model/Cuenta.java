@@ -6,6 +6,7 @@ import lombok.Getter;
 import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.exception.SaldoInsuficienteException;
+import mx.taller.cuentas.enums.EstadoCuenta;
 
 @Getter
 public class Cuenta {
@@ -14,6 +15,7 @@ public class Cuenta {
     private String numero;
     private String titular;
     private BigDecimal saldo;
+    private EstadoCuenta estado;
 
     public Cuenta(String numero, String titular, BigDecimal saldo) {
         if (titular == null || titular.isBlank()) {
@@ -25,6 +27,7 @@ public class Cuenta {
         this.numero = numero;
         this.titular = titular;
         this.saldo = saldo;
+        this.estado = EstadoCuenta.ACTIVA;
     }
 
     public void cargar(BigDecimal monto) {
