@@ -62,5 +62,7 @@ public class Cuenta {
         saldo = saldo.add(monto);
     }
 
-
+    public void setId(Long id) {
+        this.id = id;
+    }
 }
