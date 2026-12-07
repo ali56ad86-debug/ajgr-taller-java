@@ -34,5 +34,9 @@ public class Cuenta {
         saldo = saldo.subtract(monto);
     }
 
+    public void abonar(BigDecimal monto) {
+        saldo = saldo.add(monto);
+    }
+
 
 }

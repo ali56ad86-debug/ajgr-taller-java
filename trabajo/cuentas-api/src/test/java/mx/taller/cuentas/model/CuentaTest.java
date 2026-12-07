@@ -50,6 +50,18 @@ public class CuentaTest {
             new Cuenta("1000000002", "Ana Lopez", new BigDecimal("-0.01")));
     }
 
+    @Test
+    @DisplayName("Ciclo 4: Abonar deja el saldo en 150.00")
+    public void abonarIncrementaElSaldo() {
+        Cuenta cuentaAbono = new Cuenta(
+            "1000000003",
+            "Ana Lopez",
+            new BigDecimal("100.00")
+        );
+        cuentaAbono.abonar(new BigDecimal("50.00"));
+        assertEquals(0, cuentaAbono.getSaldo().compareTo(new BigDecimal("150.00")));
+    }
+
 
     @Test
     @DisplayName("Ciclo 8 R3: Guarda el ID y el numero")
