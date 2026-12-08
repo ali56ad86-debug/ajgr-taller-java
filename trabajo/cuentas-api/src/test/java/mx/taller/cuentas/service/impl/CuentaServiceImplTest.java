@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -125,5 +126,16 @@ class CuentaServiceImplTest {
                 () -> assertEquals("Ana María López", resultado.getTitular()),
                 () -> assertEquals(1L, resultado.getId()));
         verify(cuentaRepository).save(cuenta);
+    }
+
+    @Test
+    @DisplayName("P7 (R5). Cerrar cuenta inexistente")
+    void cerrarCuentaInexistenteNoEliminaTest() {
+        when(cuentaRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(CuentaNoEncontradaException.class, () -> cuentaService.cerrar(99L));
+
+        verify(cuentaRepository).findById(99L);
+        verify(cuentaRepository, never()).deleteById(anyLong());
     }
 }
