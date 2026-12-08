@@ -110,4 +110,20 @@ class CuentaServiceImplTest {
         verify(cuentaRepository).findById(99L);
         verify(cuentaRepository, never()).save(any(Cuenta.class));
     }
+
+    @Test
+    @DisplayName("P6. Actualizar titular de cuenta existente")
+    void actualizarTitularCuentaExistenteGuardaCambiosTest() {
+        Cuenta cuenta = new Cuenta("1000000000", "Ana López", new BigDecimal("100.00"));
+        cuenta.setId(1L);
+        when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
+        when(cuentaRepository.save(any(Cuenta.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        Cuenta resultado = cuentaService.actualizarTitular(1L, "Ana María López");
+
+        assertAll(
+                () -> assertEquals("Ana María López", resultado.getTitular()),
+                () -> assertEquals(1L, resultado.getId()));
+        verify(cuentaRepository).save(cuenta);
+    }
 }
