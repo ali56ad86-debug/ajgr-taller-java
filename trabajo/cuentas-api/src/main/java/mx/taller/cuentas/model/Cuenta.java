@@ -23,9 +23,7 @@ public class Cuenta {
     }
 
     public Cuenta(String numero, String titular, BigDecimal saldo) {
-        if (titular == null || titular.isBlank()) {
-            throw new DatoInvalidoException("El titular no puede ser nulo ni estar vacío");
-        }
+        validarTitular(titular);
         if (saldo.compareTo(BigDecimal.ZERO) < 0) {
             throw new MontoInvalidoException("El saldo inicial no puede ser negativo");
         }
@@ -35,7 +33,14 @@ public class Cuenta {
         this.estado = EstadoCuenta.ACTIVA;
     }
 
+    private void validarTitular(String titular) {
+        if (titular == null || titular.isBlank()) {
+            throw new DatoInvalidoException("El titular no puede ser nulo ni estar vacío");
+        }
+    }
+
     public void actualizarTitular(String titular) {
+        validarTitular(titular);
         this.titular = titular;
     }
 
