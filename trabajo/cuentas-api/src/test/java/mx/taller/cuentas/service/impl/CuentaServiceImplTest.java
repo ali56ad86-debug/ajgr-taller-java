@@ -8,6 +8,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -163,5 +164,22 @@ class CuentaServiceImplTest {
 
         verify(cuentaRepository).findById(1L);
         verify(cuentaRepository, never()).deleteById(anyLong());
+    }
+
+    @Test
+    @DisplayName("P10. Propagar falla del repositorio al cerrar")
+    void cerrarPropagaFallaDelRepositorioTest() {
+        Cuenta cuenta = new Cuenta("1000000000", "Ana López", BigDecimal.ZERO);
+        cuenta.setId(1L);
+        IllegalStateException fallaRepositorio = new IllegalStateException("Fallo al borrar");
+        when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
+        doThrow(fallaRepositorio).when(cuentaRepository).deleteById(1L);
+
+        IllegalStateException excepcion = assertThrows(
+                IllegalStateException.class,
+                () -> cuentaService.cerrar(1L));
+
+        assertSame(fallaRepositorio, excepcion);
+        verify(cuentaRepository).deleteById(1L);
     }
 }
