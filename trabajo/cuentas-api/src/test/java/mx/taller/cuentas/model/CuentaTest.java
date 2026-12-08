@@ -175,4 +175,11 @@ public class CuentaTest {
             cuenta.cargar(new BigDecimal("100.00")));
         assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal("1000.00")));
     }
+
+    @Test
+    @DisplayName("Ciclo 14: Actualiza el titular")
+    public void actualizarTitularCambiaTitular() {
+        cuenta.actualizarTitular("Ana María López");
+        assertEquals("Ana María López", cuenta.getTitular());
+    }
 }

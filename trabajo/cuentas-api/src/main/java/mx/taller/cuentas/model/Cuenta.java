@@ -35,6 +35,10 @@ public class Cuenta {
         this.estado = EstadoCuenta.ACTIVA;
     }
 
+    public void actualizarTitular(String titular) {
+        this.titular = titular;
+    }
+
     public void bloquear() {
         this.estado = EstadoCuenta.BLOQUEADA;
     }
