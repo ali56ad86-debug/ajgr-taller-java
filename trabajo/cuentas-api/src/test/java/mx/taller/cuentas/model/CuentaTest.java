@@ -176,4 +176,23 @@ public class CuentaTest {
             cuenta.cargar(new BigDecimal("100.00")));
         assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal("1000.00")));
     }
+
+    @Test
+    @DisplayName("Ciclo 14: Actualiza el titular")
+    public void actualizarTitularCambiaTitular() {
+        cuenta.actualizarTitular("Ana María López");
+        assertEquals("Ana María López", cuenta.getTitular());
+    }
+
+    @Test
+    @DisplayName("Ciclo 15 (R1): Rechaza titular vacío o nulo al actualizar")
+    public void actualizarTitularVacioONuloLanzaExcepcionYSinCambios() {
+        String titularOriginal = cuenta.getTitular();
+
+        assertThrows(DatoInvalidoException.class, () -> cuenta.actualizarTitular(" "));
+        assertEquals(titularOriginal, cuenta.getTitular());
+
+        assertThrows(DatoInvalidoException.class, () -> cuenta.actualizarTitular(null));
+        assertEquals(titularOriginal, cuenta.getTitular());
+    }
 }
