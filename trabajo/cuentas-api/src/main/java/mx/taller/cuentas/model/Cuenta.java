@@ -18,6 +18,10 @@ public class Cuenta {
     private BigDecimal saldo;
     private EstadoCuenta estado;
 
+    public void setId(Long id) {
+        this.id = id;
+    }
+
     public Cuenta(String numero, String titular, BigDecimal saldo) {
         if (titular == null || titular.isBlank()) {
             throw new DatoInvalidoException("El titular no puede ser nulo ni estar vacío");
