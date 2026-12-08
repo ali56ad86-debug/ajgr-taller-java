@@ -21,6 +21,7 @@ public class CuentaTest {
     @BeforeEach
     public void preparar() {
         cuenta = new Cuenta("1000000000", "Rocio Juarez", new BigDecimal("1000.00"));
+        
     }
 
 

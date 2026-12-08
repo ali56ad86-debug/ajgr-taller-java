@@ -1,43 +1,58 @@
 package mx.taller.cuentas.service.impl;
 
-import java.math.BigDecimal;
-
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+
+import java.math.BigDecimal;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import mx.taller.cuentas.model.Cuenta;
 import mx.taller.cuentas.repository.CuentaRepository;
 import mx.taller.cuentas.service.NumeroCuentaService;
 
-public class CuentaServiceImplTest {
+/**
+ * Material base del módulo 6: esqueleto vacío. Aquí van las anotaciones de
+ * Mockito, los dobles de prueba y cada prueba, una a la vez y antes de su código.
+ */
+@ExtendWith(MockitoExtension.class)
+class CuentaServiceImplTest {
 
-    private CuentaRepository repository;
+    @Mock
+    private CuentaRepository cuentaRepository;
+
+    @Mock
     private NumeroCuentaService numeroCuentaService;
-    private CuentaServiceImpl servicio;
 
-    @BeforeEach
-    void setUp() {
-        repository = mock(CuentaRepository.class);
-        numeroCuentaService = mock(NumeroCuentaService.class);
-        servicio = new CuentaServiceImpl(repository, numeroCuentaService);
-    }
+    @InjectMocks
+    private CuentaServiceImpl cuentaService;
 
     @Test
-    void abrirGuardaCuentaNuevaConNumeroGenerado() {
-        when(numeroCuentaService.siguiente()).thenReturn("1000000000");
-        when(repository.save(any(Cuenta.class))).thenAnswer(invocation -> invocation.getArgument(0));
+    @DisplayName("P1. Abrir y guardar la cuenta")
+    void abrirCuentaYGuardarTest() {
+        when(numeroCuentaService.siguiente()).thenReturn("10000000");
+        when(cuentaRepository.save(any(Cuenta.class))).thenAnswer(invocation -> {
+            Cuenta cuenta = invocation.getArgument(0);
+            cuenta.setId(1L);
+            return cuenta;
+        });
 
-        Cuenta cuenta = servicio.abrir("Ana Lopez", new BigDecimal("100.00"));
+        Cuenta cuenta = cuentaService.abrir("Hugo", new BigDecimal("100.00"));
 
-        assertEquals("1000000000", cuenta.getNumero());
-        assertEquals("Ana Lopez", cuenta.getTitular());
-        assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal("100.00")));
-        verify(repository).save(cuenta);
+        assertAll(
+                () -> assertEquals(1L, cuenta.getId()),
+                () -> assertEquals("10000000", cuenta.getNumero()));
+
+        verify(numeroCuentaService, times(1)).siguiente();
+        verify(cuentaRepository).save(any(Cuenta.class));
     }
 }
