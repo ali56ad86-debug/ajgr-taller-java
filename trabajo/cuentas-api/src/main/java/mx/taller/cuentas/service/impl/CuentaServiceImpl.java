@@ -52,6 +52,9 @@ public class CuentaServiceImpl implements CuentaService {
 
     @Override
     public void cerrar(Long id) {
-        consultar(id);
+        Cuenta cuenta = consultar(id);
+        if (cuenta.getSaldo().compareTo(BigDecimal.ZERO) == 0) {
+            cuentaRepository.deleteById(id);
+        }
     }
 }
