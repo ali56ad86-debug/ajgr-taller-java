@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
+import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
@@ -45,5 +46,12 @@ public class CuentaResource {
         Cuenta cuenta = cuentaService.abrir(request.getTitular(), request.getSaldoInicial());
         URI uri = URI.create("/cuentas/" + cuenta.getId());
         return Response.created(uri).entity(cuenta).build();
+    }
+
+    @PUT
+    @Path("/{id}")
+    public Response actualizarTitular(@PathParam("id") Long id, CuentaRequestDto request) {
+        Cuenta cuenta = cuentaService.actualizarTitular(id, request.getTitular());
+        return Response.ok(cuenta).build();
     }
 }
