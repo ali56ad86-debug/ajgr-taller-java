@@ -1,0 +1,18 @@
+info:
+  name: "POST /cuentas: saldo 0"
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: http://localhost:8081/cuentas
+  body:
+    type: json
+    data: '{"titular":"Cuenta para cerrar","saldoInicial":0}'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
