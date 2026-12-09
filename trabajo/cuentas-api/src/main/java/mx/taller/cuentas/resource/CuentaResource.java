@@ -2,14 +2,18 @@ package mx.taller.cuentas.resource;
 
 import jakarta.ws.rs.PathParam;
 import java.util.List;
+import java.net.URI;
 
 import javax.annotation.processing.Generated;
 import org.springframework.stereotype.Component;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+import mx.taller.cuentas.dto.CuentaRequestDto;
 import mx.taller.cuentas.model.Cuenta;
 import mx.taller.cuentas.service.CuentaService;
 
@@ -34,5 +38,12 @@ public class CuentaResource {
     @Path("/{id}")
     public Cuenta consultar(@PathParam("id") Long id) {
         return cuentaService.consultar(id);
+    }
+
+    @POST
+    public Response abrir(CuentaRequestDto request) {
+        Cuenta cuenta = cuentaService.abrir(request.getTitular(), request.getSaldoInicial());
+        URI uri = URI.create("/cuentas/" + cuenta.getId());
+        return Response.created(uri).entity(cuenta).build();
     }
 }
