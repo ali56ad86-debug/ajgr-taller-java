@@ -1,0 +1,25 @@
+info:
+  name: 14 Crear cuenta con contraseña incorrecta
+  type: http
+  seq: 15
+
+http:
+  method: POST
+  url: http://localhost:8081/cuentas
+  body:
+    type: json
+    data: |-
+      {
+        "titular": "Prueba sin autorizacion",
+        "saldoInicial": 100
+      }
+  auth:
+    type: basic
+    username: taller
+    password: error123
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
