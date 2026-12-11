@@ -1,6 +1,7 @@
 package mx.taller.cuentas.service.impl;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
 
@@ -18,6 +19,11 @@ public class TarjetaServiceImpl implements TarjetaService {
 
     public TarjetaServiceImpl(TarjetaRepository tarjetaRepository) {
         this.tarjetaRepository = tarjetaRepository;
+    }
+
+    @Override
+    public List<Tarjeta> listar() {
+        return tarjetaRepository.findAll();
     }
 
     @Override
