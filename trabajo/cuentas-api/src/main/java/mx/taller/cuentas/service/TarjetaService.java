@@ -15,4 +15,6 @@ public interface TarjetaService {
     Tarjeta actualizar(Long id, TipoTarjeta tipo, BigDecimal limite);
 
     Tarjeta buscarPorId(Long id);
+
+    void eliminar(Long id);
 }

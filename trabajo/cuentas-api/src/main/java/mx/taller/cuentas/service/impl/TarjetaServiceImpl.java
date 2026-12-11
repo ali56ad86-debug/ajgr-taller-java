@@ -46,6 +46,12 @@ public class TarjetaServiceImpl implements TarjetaService {
                 .orElseThrow(() -> new TarjetaNoEncontradaException(id));
     }
 
+    @Override
+    public void eliminar(Long id) {
+        buscarPorId(id);
+        tarjetaRepository.deleteById(id);
+    }
+
     private void validarLimite(BigDecimal limite) {
         if (limite == null || limite.compareTo(BigDecimal.ZERO) <= 0) {
             throw new DatoInvalidoException("El límite debe ser mayor que cero");
