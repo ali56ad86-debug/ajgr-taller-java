@@ -97,4 +97,42 @@ class TarjetaServiceImplTest {
         assertSame(tarjetas, resultado);
         verify(tarjetaRepository).findAll();
     }
+
+        @Test
+        void actualizarTarjetaExistenteActualizaTipoYLímiteSinCambiarNumeroTest() {
+        Tarjeta tarjeta = new Tarjeta(
+            "4000123412341234", TipoTarjeta.CREDITO, new BigDecimal("2500.00"));
+        tarjeta.setId(1L);
+        when(tarjetaRepository.findById(1L)).thenReturn(Optional.of(tarjeta));
+        when(tarjetaRepository.save(any(Tarjeta.class)))
+            .thenAnswer(invocation -> invocation.getArgument(0));
+
+        Tarjeta resultado = tarjetaService.actualizar(
+            1L, TipoTarjeta.DEBITO, new BigDecimal("500.00"));
+
+        assertAll(
+            () -> assertSame(tarjeta, resultado),
+            () -> assertEquals("4000123412341234", resultado.getNumero()),
+            () -> assertEquals(TipoTarjeta.DEBITO, resultado.getTipo()),
+            () -> assertEquals(new BigDecimal("500.00"), resultado.getLimite()));
+        verify(tarjetaRepository).save(tarjeta);
+        }
+
+        @Test
+        void actualizarTarjetaConLimiteCeroLanzaExcepcionYSinGuardarTest() {
+        assertThrows(DatoInvalidoException.class,
+            () -> tarjetaService.actualizar(1L, TipoTarjeta.DEBITO, BigDecimal.ZERO));
+
+        verify(tarjetaRepository, never()).save(any(Tarjeta.class));
+        }
+
+        @Test
+        void actualizarTarjetaInexistenteLanzaExcepcionTest() {
+        when(tarjetaRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(TarjetaNoEncontradaException.class,
+            () -> tarjetaService.actualizar(99L, TipoTarjeta.DEBITO, new BigDecimal("500.00")));
+
+        verify(tarjetaRepository, never()).save(any(Tarjeta.class));
+        }
 }
