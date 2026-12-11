@@ -135,4 +135,25 @@ class TarjetaServiceImplTest {
 
         verify(tarjetaRepository, never()).save(any(Tarjeta.class));
         }
+
+        @Test
+        void eliminarTarjetaExistenteLaEliminaTest() {
+            Tarjeta tarjeta = new Tarjeta(
+                    "4000123412341234", TipoTarjeta.CREDITO, new BigDecimal("2500.00"));
+            tarjeta.setId(1L);
+            when(tarjetaRepository.findById(1L)).thenReturn(Optional.of(tarjeta));
+
+            tarjetaService.eliminar(1L);
+
+            verify(tarjetaRepository).deleteById(1L);
+        }
+
+        @Test
+        void eliminarTarjetaInexistenteNoLaEliminaTest() {
+            when(tarjetaRepository.findById(99L)).thenReturn(Optional.empty());
+
+            assertThrows(TarjetaNoEncontradaException.class, () -> tarjetaService.eliminar(99L));
+
+            verify(tarjetaRepository, never()).deleteById(99L);
+        }
 }
