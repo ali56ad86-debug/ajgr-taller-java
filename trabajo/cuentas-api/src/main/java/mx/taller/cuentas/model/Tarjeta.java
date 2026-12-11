@@ -43,4 +43,9 @@ public class Tarjeta {
     public void setId(Long id) {
         this.id = id;
     }
+
+    public void actualizar(TipoTarjeta tipo, BigDecimal limite) {
+        this.tipo = tipo;
+        this.limite = limite;
+    }
 }

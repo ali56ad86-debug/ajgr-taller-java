@@ -12,5 +12,7 @@ public interface TarjetaService {
 
     Tarjeta crear(String numero, TipoTarjeta tipo, BigDecimal limite);
 
+    Tarjeta actualizar(Long id, TipoTarjeta tipo, BigDecimal limite);
+
     Tarjeta buscarPorId(Long id);
 }

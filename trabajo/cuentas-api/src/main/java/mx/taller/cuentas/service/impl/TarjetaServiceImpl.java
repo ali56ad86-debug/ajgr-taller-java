@@ -28,15 +28,27 @@ public class TarjetaServiceImpl implements TarjetaService {
 
     @Override
     public Tarjeta crear(String numero, TipoTarjeta tipo, BigDecimal limite) {
-        if (limite == null || limite.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new DatoInvalidoException("El límite debe ser mayor que cero");
-        }
+        validarLimite(limite);
         return tarjetaRepository.save(new Tarjeta(numero, tipo, limite));
+    }
+
+    @Override
+    public Tarjeta actualizar(Long id, TipoTarjeta tipo, BigDecimal limite) {
+        validarLimite(limite);
+        Tarjeta tarjeta = buscarPorId(id);
+        tarjeta.actualizar(tipo, limite);
+        return tarjetaRepository.save(tarjeta);
     }
 
     @Override
     public Tarjeta buscarPorId(Long id) {
         return tarjetaRepository.findById(id)
                 .orElseThrow(() -> new TarjetaNoEncontradaException(id));
+    }
+
+    private void validarLimite(BigDecimal limite) {
+        if (limite == null || limite.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new DatoInvalidoException("El límite debe ser mayor que cero");
+        }
     }
 }

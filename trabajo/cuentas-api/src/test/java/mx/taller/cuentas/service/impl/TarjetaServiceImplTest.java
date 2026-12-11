@@ -99,7 +99,7 @@ class TarjetaServiceImplTest {
     }
 
         @Test
-        void actualizarTarjetaExistenteActualizaTipoYLímiteSinCambiarNumeroTest() {
+        void actualizarTarjetaExistenteActualizaTipoYLimiteSinCambiarNumeroTest() {
         Tarjeta tarjeta = new Tarjeta(
             "4000123412341234", TipoTarjeta.CREDITO, new BigDecimal("2500.00"));
         tarjeta.setId(1L);
