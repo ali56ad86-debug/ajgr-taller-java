@@ -10,6 +10,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
@@ -82,5 +83,18 @@ class TarjetaServiceImplTest {
 
         assertEquals("No existe la tarjeta con id 99", excepcion.getMessage());
         verify(tarjetaRepository).findById(99L);
+    }
+
+    @Test
+    void listarTarjetasDevuelveTarjetasDelRepositorioTest() {
+        Tarjeta tarjeta = new Tarjeta(
+                "4000123412341234", TipoTarjeta.CREDITO, new BigDecimal("2500.00"));
+        List<Tarjeta> tarjetas = List.of(tarjeta);
+        when(tarjetaRepository.findAll()).thenReturn(tarjetas);
+
+        List<Tarjeta> resultado = tarjetaService.listar();
+
+        assertSame(tarjetas, resultado);
+        verify(tarjetaRepository).findAll();
     }
 }
