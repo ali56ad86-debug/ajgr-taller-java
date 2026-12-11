@@ -1,0 +1,15 @@
+info:
+  name: "DELETE /tarjetas/1: eliminar"
+  type: http
+  seq: 21
+
+http:
+  method: DELETE
+  url: http://localhost:8081/tarjetas/1
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

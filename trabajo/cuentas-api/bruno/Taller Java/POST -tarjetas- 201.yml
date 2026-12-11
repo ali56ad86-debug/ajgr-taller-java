@@ -1,0 +1,18 @@
+info:
+  name: "POST /tarjetas: 201"
+  type: http
+  seq: 18
+
+http:
+  method: POST
+  url: http://localhost:8081/tarjetas
+  body:
+    type: json
+    data: '{"numero":"4000123412341234","tipo":"CREDITO","limite":2500.00}'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

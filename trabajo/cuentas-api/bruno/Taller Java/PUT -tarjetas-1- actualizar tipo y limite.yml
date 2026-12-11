@@ -1,0 +1,18 @@
+info:
+  name: "PUT /tarjetas/1: actualizar tipo y límite"
+  type: http
+  seq: 20
+
+http:
+  method: PUT
+  url: http://localhost:8081/tarjetas/1
+  body:
+    type: json
+    data: '{"tipo":"DEBITO","limite":500.00}'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

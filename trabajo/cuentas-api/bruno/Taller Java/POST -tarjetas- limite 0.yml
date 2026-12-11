@@ -1,0 +1,18 @@
+info:
+  name: "POST /tarjetas: límite cero (400)"
+  type: http
+  seq: 19
+
+http:
+  method: POST
+  url: http://localhost:8081/tarjetas
+  body:
+    type: json
+    data: '{"numero":"4000123412341235","tipo":"CREDITO","limite":0}'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
